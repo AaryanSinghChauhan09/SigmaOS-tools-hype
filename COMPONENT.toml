@@ -3,8 +3,8 @@ name = "SigmaOS-tools-hype"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS Tools hype - Markdown presentation engine (omacom/hype parity)"
-upstream = ["https://github.com/omacom/hype"]
+description = "SigmaOS Tools hype - Markdown presentation engine (AaryanSinghChauhan09/hype parity)"
+upstream = ["https://github.com/AaryanSinghChauhan09/hype"]
 
 [contract]
 provides = ["deck-model", "markdown-parse", "slide-nav"]

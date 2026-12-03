@@ -1,6 +1,6 @@
 //! SigmaOS tools-hype component.
 //!
-//! Rust implementation of `omacom/hype`: Omarchy's Markdown presentation
+//! Rust implementation of `AaryanSinghChauhan09/hype`: SigmaOS's Markdown presentation
 //! tool — decks defined as `.md` files with `---` slide separators and a
 //! visual slide editor.
 //!
