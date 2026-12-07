@@ -16,16 +16,31 @@ pub enum Inline {
     /// Inline code `` `code` ``.
     Code(String),
     /// Image `![alt](src)`.
-    Image { alt: String, src: String },
+    Image {
+        /// Alt text.
+        alt: String,
+        /// Image source.
+        src: String,
+    },
     /// Link `[text](url)`.
-    Link { text: String, url: String },
+    Link {
+        /// Link text.
+        text: String,
+        /// Link URL.
+        url: String,
+    },
 }
 
 /// A markdown block element.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Block {
     /// Heading level 1-6.
-    Heading { level: u8, inlines: Vec<Inline> },
+    Heading {
+        /// Heading level (1-6).
+        level: u8,
+        /// Inline content.
+        inlines: Vec<Inline>,
+    },
     /// Paragraph.
     Paragraph(Vec<Inline>),
     /// Unordered list items.
@@ -33,7 +48,12 @@ pub enum Block {
     /// Ordered list items.
     OrderedList(Vec<Vec<Inline>>),
     /// Fenced code block.
-    CodeBlock { lang: String, code: String },
+    CodeBlock {
+        /// Language tag.
+        lang: String,
+        /// Code contents.
+        code: String,
+    },
     /// Blockquote.
     Quote(Vec<Inline>),
     /// Horizontal rule.
@@ -151,7 +171,7 @@ pub fn parse_markdown(text: &str) -> Vec<Block> {
         }
         // Fenced code block ```
         if trimmed.starts_with("```") {
-            let lang = trimmed[3..].trim().to_string();
+            let lang = trimmed.strip_prefix("```").unwrap_or("").trim().to_string();
             let mut code = String::new();
             i += 1;
             while i < lines.len() && !lines[i].trim().starts_with("```") {
@@ -180,14 +200,16 @@ pub fn parse_markdown(text: &str) -> Vec<Block> {
         }
         // Presenter note ??? or <!-- note -->
         if trimmed.starts_with("???") {
-            let note_text = trimmed[3..].trim();
+            let note_text = trimmed.strip_prefix("???").unwrap_or("").trim();
             blocks.push(Block::Note(parse_inline(note_text)));
             i += 1;
             continue;
         }
         // Blockquote >
         if trimmed.starts_with('>') {
-            blocks.push(Block::Quote(parse_inline(trimmed[1..].trim())));
+            blocks.push(Block::Quote(parse_inline(
+                trimmed.strip_prefix('>').unwrap_or("").trim(),
+            )));
             i += 1;
             continue;
         }

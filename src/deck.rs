@@ -106,7 +106,7 @@ impl Deck {
     }
 
     /// Go to next slide.
-    pub fn next(&mut self) -> bool {
+    pub fn next_slide(&mut self) -> bool {
         if self.current + 1 < self.slides.len() {
             self.current += 1;
             true
@@ -184,10 +184,10 @@ mod tests {
     fn test_navigation() {
         let text = "# A\n\n---\n\n# B\n\n---\n\n# C\n";
         let mut d = Deck::parse(text).unwrap();
-        assert!(d.next());
+        assert!(d.next_slide());
         assert_eq!(d.current, 1);
-        assert!(d.next());
-        assert!(!d.next()); // at end
+        assert!(d.next_slide());
+        assert!(!d.next_slide()); // at end
         assert!(d.prev());
         assert_eq!(d.current, 1);
     }

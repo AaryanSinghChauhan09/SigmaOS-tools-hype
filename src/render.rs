@@ -16,7 +16,6 @@ mod ansi {
     pub const DIM: &str = "\x1b[2m";
     pub const ITALIC: &str = "\x1b[3m";
     pub const CYAN: &str = "\x1b[36m";
-    pub const YELLOW: &str = "\x1b[33m";
 }
 
 /// Render options.
@@ -181,7 +180,7 @@ fn inline_render(inlines: &[Inline], opts: &RenderOpts) -> String {
 
 fn inline_str(i: &Inline, opts: &RenderOpts) -> String {
     if !opts.color {
-        return inline_text(&[i.clone()]);
+        return inline_text(std::slice::from_ref(i));
     }
     match i {
         Inline::Text(t) => t.clone(),
@@ -239,16 +238,6 @@ fn cyan(s: &str, opts: &RenderOpts) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::slide::SlideKind;
-
-    fn slide() -> Slide {
-        Slide {
-            number: 1,
-            blocks: vec![Block::Paragraph(vec![Inline::Text("Hello".into())])],
-            notes: vec![],
-            kind: SlideKind::Content,
-        }
-    }
 
     #[test]
     fn test_render_content() {

@@ -14,9 +14,9 @@ fn test_parse_deck() {
 #[test]
 fn test_navigation() {
     let mut d = Deck::parse("# A\n\n---\n\n# B\n").unwrap();
-    assert!(d.next());
+    assert!(d.next_slide());
     assert_eq!(d.current, 1);
-    assert!(!d.next());
+    assert!(!d.next_slide());
     assert!(d.prev());
 }
 
