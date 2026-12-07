@@ -2,7 +2,7 @@
 
 use std::path::Path;
 
-use crate::markdown::{Block, parse_markdown};
+use crate::markdown::{parse_markdown, Block};
 use crate::slide::{Slide, SlideKind};
 use crate::HypeError;
 
@@ -49,13 +49,18 @@ impl Deck {
             let mut notes = Vec::new();
             blocks.retain(|b| {
                 if let Block::Note(inlines) = b {
-                    notes.push(inlines.iter().map(|i| match i {
-                        crate::markdown::Inline::Text(s)
-                        | crate::markdown::Inline::Bold(s)
-                        | crate::markdown::Inline::Italic(s)
-                        | crate::markdown::Inline::Code(s) => s.clone(),
-                        _ => String::new(),
-                    }).collect::<String>());
+                    notes.push(
+                        inlines
+                            .iter()
+                            .map(|i| match i {
+                                crate::markdown::Inline::Text(s)
+                                | crate::markdown::Inline::Bold(s)
+                                | crate::markdown::Inline::Italic(s)
+                                | crate::markdown::Inline::Code(s) => s.clone(),
+                                _ => String::new(),
+                            })
+                            .collect::<String>(),
+                    );
                     false
                 } else {
                     true
@@ -69,7 +74,11 @@ impl Deck {
                 kind,
             });
         }
-        Ok(Self { path: None, slides, current: 0 })
+        Ok(Self {
+            path: None,
+            slides,
+            current: 0,
+        })
     }
 
     /// Load a deck from a file.
@@ -142,8 +151,13 @@ impl Deck {
 }
 
 fn infer_kind(blocks: &[Block]) -> SlideKind {
-    let headings = blocks.iter().filter(|b| matches!(b, Block::Heading { .. })).count();
-    let h1 = blocks.iter().any(|b| matches!(b, Block::Heading { level: 1, .. }));
+    let headings = blocks
+        .iter()
+        .filter(|b| matches!(b, Block::Heading { .. }))
+        .count();
+    let h1 = blocks
+        .iter()
+        .any(|b| matches!(b, Block::Heading { level: 1, .. }));
     if headings == 1 && h1 && blocks.len() <= 3 {
         SlideKind::Title
     } else if headings == 1 && blocks.len() <= 2 {

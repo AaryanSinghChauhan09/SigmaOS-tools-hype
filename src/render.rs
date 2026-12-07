@@ -34,7 +34,12 @@ pub struct RenderOpts {
 
 impl Default for RenderOpts {
     fn default() -> Self {
-        Self { width: 80, height: 24, show_footer: true, color: true }
+        Self {
+            width: 80,
+            height: 24,
+            show_footer: true,
+            color: true,
+        }
     }
 }
 
@@ -67,7 +72,11 @@ fn render_title(slide: &Slide, opts: &RenderOpts, out: &mut Vec<String>) {
     let title = slide.title();
     out.push(center(&title, opts.width));
     // Subtitle = first paragraph.
-    if let Some(Block::Paragraph(inlines)) = slide.blocks.iter().find(|b| matches!(b, Block::Paragraph(_))) {
+    if let Some(Block::Paragraph(inlines)) = slide
+        .blocks
+        .iter()
+        .find(|b| matches!(b, Block::Paragraph(_)))
+    {
         let sub = inline_text(inlines);
         out.push(center(&dim(&sub, opts), opts.width));
     }
@@ -87,7 +96,11 @@ fn render_closing(slide: &Slide, opts: &RenderOpts, out: &mut Vec<String>) {
     for _ in 0..pad_top {
         out.push(String::new());
     }
-    let text = if slide.blocks.is_empty() { "Thanks!".to_string() } else { slide.text() };
+    let text = if slide.blocks.is_empty() {
+        "Thanks!".to_string()
+    } else {
+        slide.text()
+    };
     out.push(center(&dim(&text, opts), opts.width));
 }
 
@@ -184,7 +197,9 @@ fn inline_text(inlines: &[Inline]) -> String {
     let mut s = String::new();
     for i in inlines {
         match i {
-            Inline::Text(t) | Inline::Bold(t) | Inline::Italic(t) | Inline::Code(t) => s.push_str(t),
+            Inline::Text(t) | Inline::Bold(t) | Inline::Italic(t) | Inline::Code(t) => {
+                s.push_str(t)
+            }
             Inline::Image { alt, .. } => s.push_str(&format!("[{}]", alt)),
             Inline::Link { text, .. } => s.push_str(text),
         }
@@ -200,13 +215,25 @@ fn center(text: &str, width: usize) -> String {
 }
 
 fn bold(s: &str, opts: &RenderOpts) -> String {
-    if opts.color { format!("{}{}{}", ansi::BOLD, s, ansi::RESET) } else { s.to_string() }
+    if opts.color {
+        format!("{}{}{}", ansi::BOLD, s, ansi::RESET)
+    } else {
+        s.to_string()
+    }
 }
 fn dim(s: &str, opts: &RenderOpts) -> String {
-    if opts.color { format!("{}{}{}", ansi::DIM, s, ansi::RESET) } else { s.to_string() }
+    if opts.color {
+        format!("{}{}{}", ansi::DIM, s, ansi::RESET)
+    } else {
+        s.to_string()
+    }
 }
 fn cyan(s: &str, opts: &RenderOpts) -> String {
-    if opts.color { format!("{}{}{}", ansi::CYAN, s, ansi::RESET) } else { s.to_string() }
+    if opts.color {
+        format!("{}{}{}", ansi::CYAN, s, ansi::RESET)
+    } else {
+        s.to_string()
+    }
 }
 
 #[cfg(test)]
@@ -229,7 +256,9 @@ mod tests {
         let s = &d.slides[1];
         let lines = render_slide(s, &d, &RenderOpts::default());
         assert!(!lines.is_empty());
-        assert!(lines.iter().any(|l| l.contains("Second") || l.contains("More")));
+        assert!(lines
+            .iter()
+            .any(|l| l.contains("Second") || l.contains("More")));
     }
 
     #[test]
@@ -242,7 +271,10 @@ mod tests {
     #[test]
     fn test_plain_mode() {
         let d = Deck::parse("# T\n\n**bold** text\n").unwrap();
-        let opts = RenderOpts { color: false, ..Default::default() };
+        let opts = RenderOpts {
+            color: false,
+            ..Default::default()
+        };
         let lines = render_slide(&d.slides[0], &d, &opts);
         let all: String = lines.join("\n");
         assert!(!all.contains('\x1b'));

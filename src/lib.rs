@@ -18,6 +18,6 @@ pub mod render;
 pub mod slide;
 
 pub use deck::Deck;
-pub use slide::{Slide, SlideKind};
 pub use error::HypeError;
-pub use markdown::{Block, Inline, parse_inline, parse_markdown};
+pub use markdown::{parse_inline, parse_markdown, Block, Inline};
+pub use slide::{Slide, SlideKind};

@@ -1,6 +1,6 @@
 //! Integration tests for sigmaos-tools-hype.
 
-use sigmaos_tools_hype::{Deck, parse_markdown, parse_inline, Inline, Block};
+use sigmaos_tools_hype::{parse_inline, parse_markdown, Block, Deck, Inline};
 
 #[test]
 fn test_parse_deck() {
@@ -31,7 +31,11 @@ fn test_inline_formatting() {
 #[test]
 fn test_markdown_blocks() {
     let blocks = parse_markdown("# Title\n\n- a\n- b\n\n```rust\nfn main() {}\n```\n");
-    assert!(blocks.iter().any(|b| matches!(b, Block::Heading { level: 1, .. })));
+    assert!(blocks
+        .iter()
+        .any(|b| matches!(b, Block::Heading { level: 1, .. })));
     assert!(blocks.iter().any(|b| matches!(b, Block::List(_))));
-    assert!(blocks.iter().any(|b| matches!(b, Block::CodeBlock { lang, .. } if lang == "rust")));
+    assert!(blocks
+        .iter()
+        .any(|b| matches!(b, Block::CodeBlock { lang, .. } if lang == "rust")));
 }

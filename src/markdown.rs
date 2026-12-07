@@ -262,7 +262,6 @@ fn heading_level(line: &str) -> Option<u8> {
 fn is_ordered_item(line: &str) -> bool {
     // "1. text" or "12) text"
     let digits: String = line.chars().take_while(|c| c.is_ascii_digit()).collect();
-    !digits.is_empty()
-        && line[digits.len()..].starts_with(". ")
+    !digits.is_empty() && line[digits.len()..].starts_with(". ")
         || line[digits.len()..].starts_with(") ")
 }
