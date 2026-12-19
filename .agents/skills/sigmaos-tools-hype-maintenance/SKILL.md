@@ -1,6 +1,6 @@
 ---
 name: sigmaos-tools-hype-maintenance
-description: Maintain SigmaOS-tools-hype (system): SigmaOS Tools hype - Markdown presentation engine (AaryanSinghChauhan09/hype parity)
+description: "Maintain SigmaOS-tools-hype (system): SigmaOS Tools hype - Markdown presentation engine (AaryanSinghChauhan09/hype parity)"
 ---
 
 # SigmaOS-tools-hype Maintenance & Parity Skill
