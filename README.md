@@ -6,6 +6,12 @@
 - **Tests:** `tests/` present
 - **Provides:** `deck-model`, `markdown-parse`, `slide-nav`
 
+## CLI
+
+```
+usage: hype <deck.md> [--slide N] [--width W] [--height H] [--no-color] [--no-footer]
+```
+
 ## Next milestone
 
 Hardware and runtime integration
