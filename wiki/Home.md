@@ -4,7 +4,7 @@ SigmaOS Tools hype - Markdown presentation engine (AaryanSinghChauhan09/hype par
 
 ## Overview
 
-`SigmaOS-tools-hype` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-tools-hype` — SigmaOS Tools hype - Markdown presentation engine (AaryanSinghChauhan09/hype parity). It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
