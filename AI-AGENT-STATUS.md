@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-tools-hype
 - **Description:** SigmaOS Tools hype - Markdown presentation engine (AaryanSinghChauhan09/hype parity)
-- **Implementation:** Rust crate — 7 source file(s), ~1008 LOC
+- **Implementation:** Rust — 8 source file(s), ~1049 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs(readme): regenerate from component state + real CLI usage (2026-12-21)
+- **Last commit:** docs(skill): fill maintenance status fields from STATUS.md (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
