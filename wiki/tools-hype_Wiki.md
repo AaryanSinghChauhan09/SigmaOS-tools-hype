@@ -4,7 +4,7 @@ SigmaOS Tools hype - Markdown presentation engine (AaryanSinghChauhan09/hype par
 
 ## Component contract
 
-- **Provides:** deck-model, markdown-parse, slide-nav
+- **Provides:** `deck-model`, `markdown-parse`, `slide-nav`
 - **Maturity:** Implemented
 - **Language:** rust
 
