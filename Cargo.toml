@@ -3,7 +3,7 @@ name = "sigmaos-tools-hype"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS tools-hype component"
+description = "SigmaOS Tools hype - Markdown presentation engine (AaryanSinghChauhan09/hype parity)"
 
 [lib]
 name = "sigmaos_tools_hype"
