@@ -13,7 +13,7 @@ Use this skill whenever modifying `SigmaOS-tools-hype` code, tests, manifests, o
 |-------|-------|
 | **Name** | `SigmaOS-tools-hype` |
 | **Kebab** | `tools-hype` |
-| **Description** | SigmaOS Tools hype - Markdown presentation engine (AaryanSinghChauhan09/hype parity) |
+| **Description** | Markdown presentation engine (AaryanSinghChauhan09/hype parity) |
 | **Version** | 0.1.0 |
 | **Kind** | component |
 | **Category** | Utilities |

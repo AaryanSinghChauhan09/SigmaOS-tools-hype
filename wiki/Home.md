@@ -1,10 +1,10 @@
 # SigmaOS-tools-hype
 
-SigmaOS Tools hype - Markdown presentation engine (AaryanSinghChauhan09/hype parity)
+Markdown presentation engine (AaryanSinghChauhan09/hype parity)
 
 ## Overview
 
-`SigmaOS-tools-hype` — SigmaOS Tools hype - Markdown presentation engine (AaryanSinghChauhan09/hype parity). It follows the fleet-wide
+`SigmaOS-tools-hype` — Markdown presentation engine (AaryanSinghChauhan09/hype parity). It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 

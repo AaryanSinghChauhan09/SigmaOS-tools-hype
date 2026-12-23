@@ -1,6 +1,6 @@
 # SigmaOS-tools-hype
 
-- **Description:** SigmaOS Tools hype - Markdown presentation engine (AaryanSinghChauhan09/hype parity)
+- **Description:** Markdown presentation engine (AaryanSinghChauhan09/hype parity)
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 7 source file(s), ~1008 non-empty LOC
 - **Tests:** `tests/` present

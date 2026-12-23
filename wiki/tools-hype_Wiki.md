@@ -1,6 +1,6 @@
 # SigmaOS-tools-hype Component Wiki
 
-SigmaOS Tools hype - Markdown presentation engine (AaryanSinghChauhan09/hype parity)
+Markdown presentation engine (AaryanSinghChauhan09/hype parity)
 
 ## Component contract
 

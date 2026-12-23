@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS Tools hype - Markdown presentation engine (AaryanSinghChauhan09/hype parity)
+- **Description:** Markdown presentation engine (AaryanSinghChauhan09/hype parity)
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-tools-hype` · Version `0.1.0` · Kind `component` · Category `Components`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
