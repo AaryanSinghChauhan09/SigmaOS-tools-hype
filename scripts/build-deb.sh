@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: Markdown presentation engine (AaryanSinghChauhan09/hype parity)
- Markdown presentation engine (AaryanSinghChauhan09/hype parity)
+ SigmaOS component: Markdown presentation engine (AaryanSinghChauhan09/hype parity)
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
