@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! hype — Markdown presentation tool (CLI front-end over the deck model).
 //!
 //! Usage:
